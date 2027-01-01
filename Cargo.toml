@@ -58,7 +58,7 @@ fontdb = { version = "0.24", default-features = false, features = [
     "fs",
     "memmap",
 ] }
-harfrust = "0.13"
+harfrust = "0.16"
 swash = "0.2"
 # Pure-Rust AA path-fill rasterizer (already in the tree via `swash`), used by
 # `src/render/svg.rs` to rasterize the restricted `Icon::Svg` subset — no
@@ -111,7 +111,7 @@ accesskit_macos = { version = "0.27", optional = true }
 # `Shell_NotifyIcon` / `Shell_NotifyIconGetRect`. Only the tray shim is
 # Windows-specific; the scene drawer and menu model are shared.
 [target.'cfg(target_os = "windows")'.dependencies]
-windows-sys = { version = "0.61", features = [
+windows-sys = { version = "0.101", features = [
     "Win32_Foundation",
     "Win32_UI_Shell",
     "Win32_UI_WindowsAndMessaging",
@@ -147,7 +147,7 @@ accesskit_windows = { version = "0.35", optional = true }
 # StatusNotifierItem / AppIndicator over D-Bus. The `blocking` feature exposes the
 # synchronous `ksni::blocking` API (`TrayMethods::spawn` -> `Handle`) that
 # `run_tray` drives without pulling an async runtime into muri's public surface.
-ksni = { version = "0.3.6", features = ["blocking"] }
+ksni = { version = "0.4.0", features = ["blocking"] }
 # Direct, pure-Rust D-Bus for the best-effort `org.freedesktop.appearance`
 # color-scheme portal read (light/dark). Same major version `ksni` already uses.
 zbus = { version = "5", features = ["blocking-api"] }
